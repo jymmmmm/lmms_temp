@@ -10,7 +10,7 @@ doc_to_visual: !function utils.mathverse_doc_to_visual
 doc_to_text: !function utils.mathverse_doc_to_text
 doc_to_target: "answer"
 generation_kwargs:
-  max_new_tokens: 16384
+  max_new_tokens: 6144
   temperature: 0.0
   do_sample: true
   top_p: 0.95
@@ -32,7 +32,7 @@ metric_list:
 lmms_eval_specific_kwargs:
   default:
     shot_type: "format-prompt" # can also be "custom-prompt"
-    query_type: "query_wo" # now only support query_wo
+    query_type: "query_cot" # now only support query_wo
 model_specific_generation_kwargs:
   llava:
     image_aspect_ratio: original

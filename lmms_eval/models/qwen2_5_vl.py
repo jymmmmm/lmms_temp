@@ -43,7 +43,7 @@ class Qwen2_5_VL(lmms):
         use_cache=True,
         use_flash_attention_2: Optional[bool] = False,
         min_pixels: int = 256 * 28 * 28,
-        max_pixels: int = 1605632,
+        max_pixels: int = 1003520,
         max_num_frames: int = 32,
         use_custom_video_loader: Optional[bool] = False,
         fps: Optional[float] = None,  # Only applicable if use_custom_video_loader is True
@@ -87,7 +87,9 @@ class Qwen2_5_VL(lmms):
         self.min_pixels = min_pixels
         self.max_num_frames = max_num_frames
         self.processor = AutoProcessor.from_pretrained(pretrained, max_pixels=max_pixels, min_pixels=min_pixels)
-        self._tokenizer = AutoTokenizer.from_pretrained(pretrained)
+        self._tokenizer = AutoTokenizer.from_pretrained(pretrained, padding_side="left")
+        self.processor.tokenizer.padding_side = "left"
+
 
         self._config = self.model.config
         self.batch_size_per_gpu = int(batch_size)

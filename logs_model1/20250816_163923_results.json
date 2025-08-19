@@ -1,0 +1,109 @@
+{
+  "results": {
+    "mmvet": {
+      "alias": "mmvet",
+      "bypass,none": 999,
+      "bypass_stderr,none": "N/A"
+    }
+  },
+  "group_subtasks": {
+    "mmvet": []
+  },
+  "configs": {
+    "mmvet": {
+      "task": "mmvet",
+      "dataset_path": "lmms-lab/MMVet",
+      "dataset_kwargs": {
+        "token": true
+      },
+      "test_split": "test",
+      "full_docs": false,
+      "process_results_use_image": false,
+      "doc_to_visual": "<function mmvet_doc_to_visual at 0x7fe509fb7280>",
+      "doc_to_text": "<function doc_to_text at 0x7fe509fb7790>",
+      "doc_to_target": "{{answer}}",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bypass"
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "max_new_tokens": 6144,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "num_beams": 1,
+        "do_sample": false,
+        "until": [
+          "\n\n"
+        ]
+      },
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 0.0,
+        "gpt_eval_model_name": "gpt-4-0613"
+      },
+      "lmms_eval_specific_kwargs": {
+        "default": {
+          "pre_prompt": "",
+          "post_prompt": "Answer the following question. The last line of your response should be of the following format: '\\boxed{$ANS}' (without quotes) where ANS is your answer. Think step by step before answering."
+        },
+        "pre_prompt": "",
+        "post_prompt": "Answer the following question. The last line of your response should be of the following format: '\\boxed{$ANS}' (without quotes) where ANS is your answer. Think step by step before answering."
+      }
+    }
+  },
+  "versions": {
+    "mmvet": 0.0
+  },
+  "n-shot": {
+    "mmvet": 0
+  },
+  "higher_is_better": {
+    "mmvet": {
+      "bypass": true
+    }
+  },
+  "n-samples": {
+    "mmvet": {
+      "original": 218,
+      "effective": 218
+    }
+  },
+  "config": {
+    "model": "vllm",
+    "model_args": "model_version=/home/ma-user/work/haozhe/yiming/verl_new/verl/checkpoints/vlm-fixed-onpolicy-mimovl-bsz32_difficulty_3_fixed/global_step_200/actor/huggingface,tensor_parallel_size=2",
+    "batch_size": "32",
+    "batch_sizes": [],
+    "device": null,
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": "",
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": "6257107",
+  "date": "20250816_163923",
+  "task_hashes": {
+    "mmvet": "f3a32240482e357afba0577723412f2566c0af2fff483674166fc7300e374cb8"
+  },
+  "model_source": "vllm",
+  "model_name": "",
+  "model_name_sanitized": "",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": false,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "start_time": 41960211.68825286,
+  "end_time": 41960676.35529036,
+  "total_evaluation_time_seconds": "464.6670375019312"
+}

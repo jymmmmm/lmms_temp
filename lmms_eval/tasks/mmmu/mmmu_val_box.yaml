@@ -1,0 +1,28 @@
+dataset_path: lmms-lab/MMMU
+task: "mmmu_val_box"
+test_split: validation
+output_type: generate_until
+doc_to_visual: !function utils.mmmu_doc_to_visual
+doc_to_text: !function utils.mmmu_doc_to_text
+doc_to_target: "answer"
+# The return value of process_results will be used by metrics
+process_results: !function utils.mmmu_process_results
+
+metric_list:
+  - metric: mmmu_acc
+    aggregation: !function utils.mmmu_aggregate_results
+    higher_is_better: true
+
+lmms_eval_specific_kwargs:
+  default:
+    prompt_type: "format"
+    multiple_choice_prompt: "Answer the following multiple choice question. The last line of your response should be of the following format: '\\boxed{$LETTER}' (without quotes) where LETTER is one of options. Think step by step before answering."
+    open_ended_prompt: "Answer the following multiple choice question. The last line of your response should be of the following format: '\\boxed{$WORD}' (without quotes) where WORD is a single word or phrase. Think step by step before answering."
+
+include: _default_template_yaml
+generation_kwargs:
+  max_new_tokens: 4096
+  temperature: 0
+  top_p: 1.0
+  num_beams: 1
+  do_sample: false

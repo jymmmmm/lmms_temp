@@ -1,0 +1,127 @@
+{
+  "results": {
+    "mathvista_testmini": {
+      " ": " ",
+      "alias": "mathvista_testmini"
+    },
+    "mathvista_testmini_cot": {
+      "alias": " - mathvista_testmini_cot",
+      "gpt_eval_score,none": 60.0,
+      "gpt_eval_score_stderr,none": "N/A",
+      "submission,none": [],
+      "submission_stderr,none": []
+    }
+  },
+  "group_subtasks": {
+    "mathvista_testmini": [
+      "mathvista_testmini_cot"
+    ]
+  },
+  "configs": {
+    "mathvista_testmini_cot": {
+      "task": "mathvista_testmini_cot",
+      "tag": "visual_reasoning_collection",
+      "dataset_path": "AI4Math/MathVista",
+      "dataset_kwargs": {
+        "token": true
+      },
+      "test_split": "testmini",
+      "full_docs": false,
+      "process_results_use_image": false,
+      "doc_to_visual": "<function mathvista_doc_to_visual at 0x7f11427384c0>",
+      "doc_to_text": "<function mathvista_doc_to_text at 0x7f11427c83a0>",
+      "doc_to_target": "answer",
+      "process_results": "<function mathvista_process_results at 0x7f11427c8700>",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "gpt_eval_score",
+          "aggregation": "<function mathvista_aggregate_results at 0x7f11427c8a60>",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "max_new_tokens": 1024,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "num_beams": 1,
+        "do_sample": false,
+        "until": [
+          "\n\n"
+        ]
+      },
+      "repeats": 1,
+      "should_decontaminate": false,
+      "lmms_eval_specific_kwargs": {
+        "default": {
+          "shot_type": "reason-first",
+          "shot": 0,
+          "use_caption": false,
+          "use_ocr": false
+        },
+        "phi3v": {
+          "shot_type": "solution"
+        },
+        "shot_type": "reason-first",
+        "shot": 0,
+        "use_caption": false,
+        "use_ocr": false
+      }
+    }
+  },
+  "versions": {
+    "mathvista_testmini_cot": "Yaml"
+  },
+  "n-shot": {
+    "mathvista_testmini_cot": 0
+  },
+  "higher_is_better": {
+    "mathvista_testmini": {
+      "gpt_eval_score": true
+    },
+    "mathvista_testmini_cot": {
+      "gpt_eval_score": true
+    }
+  },
+  "n-samples": {
+    "mathvista_testmini_cot": {
+      "original": 1000,
+      "effective": 10
+    }
+  },
+  "config": {
+    "model": "qwen2_5_vl",
+    "model_args": "pretrained=/home/ma-user/work/haozhe/yiming/data/RL_checkpoints/qwen2_5_vl_7b_visualwebinstruct_verifier/global_step_400/actor/huggingface",
+    "batch_size": "4",
+    "batch_sizes": [],
+    "device": null,
+    "use_cache": null,
+    "limit": 10.0,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": "",
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": "6257107",
+  "date": "20250405_232847",
+  "task_hashes": {
+    "mathvista_testmini_cot": "d0bae2f34dc3bca4b90a28c0a7a2a41e49ea8f3ae04d0c5787800b42c1328f3c"
+  },
+  "model_source": "qwen2_5_vl",
+  "model_name": "/home/ma-user/work/haozhe/yiming/data/RL_checkpoints/qwen2_5_vl_7b_visualwebinstruct_verifier/global_step_400/actor/huggingface",
+  "model_name_sanitized": "actor__huggingface",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": false,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "start_time": 7094773.514070047,
+  "end_time": 7094820.748666913,
+  "total_evaluation_time_seconds": "47.23459686618298"
+}

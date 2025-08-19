@@ -161,13 +161,13 @@ with open(Path(__file__).parent / "mathvista.yaml", "r") as f:
 class MathVistaEvaluator:
     API_TYPE = os.getenv("API_TYPE", "openai")
     if API_TYPE == "openai":
-        API_URL = os.getenv("OPENAI_API_URL", "https://api.openai.com/v1/chat/completions")
+        API_URL = os.getenv("OPENAI_API_URL", "http://127.0.0.1:8888/v1")
         API_KEY = os.getenv("OPENAI_API_KEY", "YOUR_API_KEY")
         headers = {
             "Authorization": f"Bearer {API_KEY}",
             "Content-Type": "application/json",
         }
-        client = OpenAI(api_key=API_KEY)
+        client = OpenAI(api_key=API_KEY, base_url=API_URL)
         gpt_model = config["metadata"]["gpt_eval_model_name"]
 
     elif API_TYPE == "azure":
@@ -266,6 +266,15 @@ class MathVistaEvaluator:
                     return extraction
             except re.error:
                 pass
+        try:
+            boxed_pattern = r'\\boxed\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}'
+            matches = list(re.finditer(boxed_pattern, response))
+            if matches:
+                extraction = matches[-1].group(1).strip()
+                if extraction:
+                    return extraction
+        except Exception as e:
+            eval_logger.error(f"Error in boxed extraction: {e}")
 
         # general extraction
         try:
@@ -508,9 +517,21 @@ class MathVistaEvaluator:
                     hint_text = f"First perform reasoning, then finally answer the question requiring a Python list as an answer and provide the final list, e.g., [1, 2, 3], [1.2, 1.3, 1.4], at the end in the following format: Answer: xxx."
         elif shot_type == "direct":
             hint_text = ""
-        else:
-            assert shot_type == "code"
-            hint_text = "Hint: Please generate a python code to solve the problem"
+        
+        elif shot_type == "box":
+            if question_type == "multi_choice":
+                assert answer_type == "text"
+                hint_text = "Please reason step by step, and put your final answer (the option letter, e.g., A, B, C, D) within \\boxed{}."
+            else:
+                assert answer_type in ["integer", "float", "list"]
+                if answer_type == "integer":
+                    hint_text = "Please reason step by step, and put your final answer (an integer, e.g., 1, 2, 3) within \\boxed{}."
+                elif answer_type == "float" and precision == 1:
+                    hint_text = "Please reason step by step, and put your final answer (a floating-point number with one decimal place, e.g., 1.2, 1.3, 1.4) within \\boxed{}."
+                elif answer_type == "float" and precision == 2:
+                    hint_text = "Please reason step by step, and put your final answer (a floating-point number with two decimal places, e.g., 1.23, 1.34, 1.45) within \\boxed{}."
+                elif answer_type == "list":
+                    hint_text = "Please reason step by step, and put your final answer (a Python list, e.g., [1, 2, 3], [1.2, 1.3, 1.4]) within \\boxed{}."
 
         # question
         if shot_type == "format-prompt":
@@ -557,12 +578,14 @@ class MathVistaEvaluator:
             prompt = ""
         elif shot_type == "direct":
             prompt = ""
+        elif shot_type == "box":
+            prompt = ""
         else:
             assert shot_type == "code"
             prompt = "Python code: "
 
         if shot_type == "reason-first":
-            elements = [hint_text, question_text, choices_text, caption_text, ocr_text, prompt]
+            elements = [question_text, choices_text, caption_text, ocr_text, hint_text, prompt]
             test_query = "\n".join([e for e in elements if e != ""])
         else:
             elements = [question_text, choices_text, caption_text, ocr_text, hint_text, prompt]

@@ -1042,6 +1042,10 @@ class ConfigurableTask(Task):
             # `ds = load_datasets("lmms-lab/MMMU")`
             self.dataset = datasets.load_from_disk(path=self.DATASET_PATH, name=self.DATASET_NAME)
         else:
+            # 在 load_dataset 调用前添加调试信息
+            print(f"DATASET_PATH: {self.DATASET_PATH}")
+            print(f"DATASET_NAME: {self.DATASET_NAME}")
+            print(f"dataset_kwargs: {dataset_kwargs}")
             self.dataset = datasets.load_dataset(
                 path=self.DATASET_PATH,
                 name=self.DATASET_NAME,
